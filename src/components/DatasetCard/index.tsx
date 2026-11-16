@@ -28,7 +28,11 @@ const DatasetCard: React.FunctionComponent<DatasetCardProps> = ({
         <>
             <div>
                 {/* Tag color is bright purple */}
-                {userData.isNew && <Tag color="#8950d9">new</Tag>}
+                {userData.isNew && (
+                    <Tag color="#8950d9" variant="solid">
+                        new
+                    </Tag>
+                )}
                 {title ? title : name}
             </div>
             <span className={styles.version}>{versionPrefixed}</span>
