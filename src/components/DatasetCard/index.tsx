@@ -34,7 +34,7 @@ const DatasetCard: React.FunctionComponent<DatasetCardProps> = ({
             <span className={styles.version}>{versionPrefixed}</span>
             {userData.inReview && (
                 <>
-                    <Divider type="vertical" /> (in review)
+                    <Divider orientation="vertical" /> (in review)
                 </>
             )}
         </>
@@ -43,7 +43,7 @@ const DatasetCard: React.FunctionComponent<DatasetCardProps> = ({
         <Card
             className={styles.card}
             hoverable
-            bordered={false}
+            variant="borderless"
             cover={
                 image != "" ? (
                     <img
