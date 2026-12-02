@@ -7,7 +7,7 @@ import {
     DOWNLOAD_CONFIG_TYPE_SELECTION_SET,
     OFF_COLOR,
 } from "../../constants/index";
-import { getLabelsPerCell } from "../../state/metadata/selectors";
+import { getLabelsPerCell, getPerCellDataForPlot } from "../../state/metadata/selectors";
 import {
     MappingOfMeasuredValuesArrays,
     MeasuredFeatureDef,
@@ -81,14 +81,29 @@ export const disambiguateCategoryNames = (options: MeasuredFeaturesOption[]): st
 };
 
 export const getLegendColors = createSelector(
-    [getCategoryGroupColorsAndNames, getGroupByCategory, getColorBySelection],
-    (colorsAndNames, categoryToGroupBy, categoryToColorBy): ColorForPlot[] => {
+    [
+        getCategoryGroupColorsAndNames,
+        getGroupByCategory,
+        getColorBySelection,
+        getPerCellDataForPlot,
+    ],
+    (colorsAndNames, categoryToGroupBy, categoryToColorBy, measuredData): ColorForPlot[] => {
         // if color by and group by are the same, the legend
         // is redundant
         if (categoryToColorBy === categoryToGroupBy) {
             return [];
         }
-        return colorsAndNames;
+        // getCategoryGroupColorsAndNames always appends an N/A entry last, for cells
+        // with no color-by value. Only keep it if at least one cell's value doesn't
+        // belong to any category. Each category's `key` is the numeric value cells
+        // in that category have in the feature data.
+        const categories = colorsAndNames.slice(0, -1);
+        const categoryValues = new Set(categories.map((category) => category.key));
+        const colorByValues = measuredData.values[categoryToColorBy] ?? [];
+        const hasMissing = colorByValues.some(
+            (value) => value === null || !categoryValues.has(value)
+        );
+        return hasMissing ? colorsAndNames : categories;
     }
 );
 
