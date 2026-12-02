@@ -93,12 +93,16 @@ export const getLegendColors = createSelector(
         if (categoryToColorBy === categoryToGroupBy) {
             return [];
         }
-        // The last entry is the missing-data fallback; only list it if some
-        // cell's value doesn't match any category.
+        // getCategoryGroupColorsAndNames always appends an N/A entry last, for cells
+        // with no color-by value. Only keep it if at least one cell's value doesn't
+        // belong to any category. Each category's `key` is the numeric value cells
+        // in that category have in the feature data.
         const categories = colorsAndNames.slice(0, -1);
-        const categoryNames = new Set(categories.map((category) => category.name));
+        const categoryValues = new Set(categories.map((category) => category.key));
         const colorByValues = measuredData.values[categoryToColorBy] ?? [];
-        const hasMissing = colorByValues.some((value) => !categoryNames.has(String(value)));
+        const hasMissing = colorByValues.some(
+            (value) => value === null || !categoryValues.has(value)
+        );
         return hasMissing ? colorsAndNames : categories;
     }
 );
