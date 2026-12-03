@@ -1,6 +1,3 @@
-import "core-js/es6/map";
-import "core-js/es6/promise";
-import "core-js/es6/set";
 import { createBrowserHistory, type History } from "history";
 import { parse, stringify } from "qs";
 import * as React from "react";
