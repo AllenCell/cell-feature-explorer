@@ -66,7 +66,7 @@ const GalleryCard: React.FC<GalleryCardProps> = (props) => {
         <Button key={`${props.cellID}-load`} onClick={openCellIn3D}>
             3D
         </Button>,
-        <Divider key={`${props.cellID}-0`} type="vertical" />,
+        <Divider key={`${props.cellID}-0`} orientation="vertical" />,
         <Dropdown
             key={`${props.cellID}-download`}
             menu={{ items: menuItems }}
@@ -83,7 +83,7 @@ const GalleryCard: React.FC<GalleryCardProps> = (props) => {
                 </Button>
             </Tooltip>
         </Dropdown>,
-        <Divider key={`${props.cellID}-1`} type="vertical" />,
+        <Divider key={`${props.cellID}-1`} orientation="vertical" />,
 
         <Button key={`${props.cellID}-close`} onClick={deselectPoint}>
             <CloseOutlined />

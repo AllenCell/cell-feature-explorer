@@ -1,9 +1,8 @@
 import { CheckOutlined, DownloadOutlined } from "@ant-design/icons";
 import { Button, Dropdown, MenuProps, Tooltip } from "antd";
-import { ItemType } from "antd/es/menu/interface";
+import { ItemType, MenuItemType } from "antd/es/menu/interface";
 import { CheckboxChangeEvent } from "antd/es/checkbox";
 import { includes, uniq } from "lodash";
-import { MenuInfo } from "rc-menu/lib/interface";
 import React, { MouseEvent } from "react";
 
 import { NO_DOWNLOADS_TOOLTIP } from "../../constants";
@@ -48,7 +47,7 @@ export default class DownloadDropDownMenu extends React.Component<
         hideable: true,
     };
 
-    private popupContainerRef: React.RefObject<HTMLDivElement>;
+    private popupContainerRef: React.RefObject<HTMLDivElement | null>;
 
     constructor(props: DownloadDropDownMenuProps) {
         super(props);
@@ -82,7 +81,7 @@ export default class DownloadDropDownMenu extends React.Component<
         }
     }
 
-    public saveDownloadUrl(info: MenuInfo) {
+    public saveDownloadUrl(info: Parameters<NonNullable<MenuItemType["onClick"]>>[0]) {
         const { downloadConfig } = this.props;
         const { alreadyDownloaded } = this.state;
         const thisAlreadyDownloaded = alreadyDownloaded[downloadConfig.key];
