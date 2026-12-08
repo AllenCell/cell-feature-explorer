@@ -25,7 +25,6 @@ jobs:
               uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 #v6.2.0
               with:
                   node-version: ${{env.NODE_VERSION}}
-                  registry-url: https://registry.npmjs.org/
                   cache: "npm"
             - run: npm ci
             - run: npm run lint --if-present
@@ -41,7 +40,6 @@ jobs:
               uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 #v6.2.0
               with:
                   node-version: ${{env.NODE_VERSION}}
-                  registry-url: https://registry.npmjs.org/
                   cache: "npm"
             - run: npm ci
             - run: npm test --if-present
@@ -57,7 +55,6 @@ jobs:
               uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 #v6.2.0
               with:
                   node-version: ${{env.NODE_VERSION}}
-                  registry-url: https://registry.npmjs.org/
                   cache: "npm"
             - run: npm ci
             - run: npm run typeCheck --if-present
@@ -84,7 +81,6 @@ jobs:
               uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 #v6.2.0
               with:
                   node-version: ${{env.NODE_VERSION}}
-                  registry-url: https://registry.npmjs.org/
                   package-manager-cache: false # Do not cache when publishing to prevent cache pollution attacks
             - run: npm ci
             - name: Staging Database

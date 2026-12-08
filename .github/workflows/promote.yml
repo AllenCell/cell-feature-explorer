@@ -5,7 +5,7 @@ on:
     push:
         # Sequence of patterns matched against refs/tags
         tags:
-            - "v*"  # Push events to matching v*, i.e. v1.0, v20.15.10
+            - "v*" # Push events to matching v*, i.e. v1.0, v20.15.10
 
 permissions: {}
 
@@ -14,16 +14,12 @@ jobs:
         name: Upload to Amazon S3
         runs-on: ubuntu-latest
         permissions:
-            id-token: write  # Required for requesting the JWT and OIDC
-            contents: read   # Required for actions/checkout
+            id-token: write # Required for requesting the JWT and OIDC
+            contents: read # Required for actions/checkout
 
         steps:
-            - name: Checkout
-              uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd #v6.0.2
-              with:
-                  persist-credentials: false
             - name: Configure AWS credentials
-              uses: aws-actions/configure-aws-credentials@ec61189d14ec14c8efccab744f656cffd0e33f37  # v6.1.0
+              uses: aws-actions/configure-aws-credentials@ec61189d14ec14c8efccab744f656cffd0e33f37 # v6.1.0
               with:
                   role-to-assume: arn:aws:iam::${{ vars.AWS_SOFTWARE_ACCOUNT_ID }}:role/github_cell_feature_explorer
                   aws-region: ${{ vars.AWS_DEFAULT_REGION }}
